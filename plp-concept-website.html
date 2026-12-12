@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pamantasan ng Lungsod ng Pasig, concept redesign</title>
+<meta name="description" content="A concept redesign of the Pamantasan ng Lungsod ng Pasig website. This is not the official website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<noscript><style>[data-page]{display:block!important}</style></noscript>
+<style>
+:root{
+  /* colour: five named values */
+  --river:#0e3b2f;      /* base, headers, hero */
+  --leaf:#1f6b4f;       /* links, secondary emphasis */
+  --sun:#f2b01e;        /* actions only */
+  --paper:#f5f6f1;      /* page background */
+  --ink:#14211c;        /* body text */
+  --muted:#47564e;      /* secondary text */
+  --rule:#d3d9cd;       /* hairlines */
+  /* spacing: 8px scale */
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;--s8:128px;
+  /* type scale */
+  --t0:.875rem;--t1:1rem;--t2:1.1875rem;--t3:1.625rem;--t4:2.25rem;--t5:clamp(2.75rem,7.4vw,5.5rem);
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --text:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --wrap:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:var(--t2);line-height:1.6}
+img,svg{max-width:100%}
+a{color:var(--leaf);text-underline-offset:3px}
+a:hover{color:var(--river)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px var(--sun)}
+h1,h2,h3,h4{font-family:var(--display);color:var(--river);line-height:1.08;letter-spacing:-.015em;margin:0 0 var(--s2);font-weight:800}
+h1{font-size:var(--t5)}
+h2{font-size:var(--t4)}
+h3{font-size:var(--t3);font-weight:700}
+h4{font-size:var(--t2);font-weight:700;letter-spacing:0}
+p{margin:0 0 var(--s2);max-width:66ch}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--s3)}
+.skip{position:absolute;left:var(--s2);top:-80px;background:var(--sun);color:var(--ink);padding:var(--s1) var(--s2);font-family:var(--display);font-weight:700;z-index:100}
+.skip:focus{top:var(--s1)}
+
+/* concept notice */
+.notice{background:var(--ink);color:#e9efe9;font-family:var(--display);font-size:var(--t0);padding:var(--s1) 0}
+.notice a{color:var(--sun)}
+
+/* header */
+header.site{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--rule)}
+.bar{display:flex;align-items:center;gap:var(--s3);min-height:72px}
+.brand{display:flex;align-items:baseline;gap:var(--s2);text-decoration:none;color:var(--river)}
+.brand b{font-family:var(--display);font-weight:800;font-size:var(--t3);letter-spacing:-.02em;line-height:1}
+.brand span{font-family:var(--display);font-size:var(--t0);line-height:1.15;max-width:15ch;color:var(--muted)}
+nav.primary{margin-left:auto}
+nav.primary ul{display:flex;gap:var(--s3);list-style:none;margin:0;padding:0}
+nav.primary a{font-family:var(--display);font-weight:500;font-size:var(--t1);color:var(--ink);text-decoration:none;padding:var(--s1) 0;border-bottom:3px solid transparent}
+nav.primary a:hover{border-color:var(--rule)}
+nav.primary a[aria-current="page"]{border-color:var(--river);font-weight:700}
+.tools{display:flex;gap:var(--s2);align-items:center}
+.lang{display:flex;border:1px solid var(--rule)}
+.lang button{font:600 var(--t0)/1 var(--display);background:none;border:0;padding:var(--s1) 12px;cursor:pointer;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--river);color:#fff}
+.btn{display:inline-block;font-family:var(--display);font-weight:700;font-size:var(--t1);text-decoration:none;padding:14px var(--s3);background:var(--sun);color:var(--ink);border:2px solid var(--sun);cursor:pointer;transition:background .15s}
+.btn:hover{background:#ffc54a;color:var(--ink)}
+.btn.quiet{background:transparent;color:inherit;border-color:currentColor}
+.btn.quiet:hover{background:rgba(255,255,255,.12);color:inherit}
+.menu-btn{display:none;font:700 var(--t0)/1 var(--display);background:none;border:1px solid var(--ink);padding:12px var(--s2);cursor:pointer;color:var(--ink)}
+
+/* pages */
+[data-page]{display:none}
+[data-page].active{display:block}
+section.block{padding-block:var(--s7)}
+section.block.tight{padding-block:var(--s6)}
+.rule-top{border-top:1px solid var(--rule)}
+.stamp{font-family:var(--display);font-size:var(--t0);color:var(--muted)}
+.lede{font-size:var(--t3);line-height:1.4;font-family:var(--text);max-width:34ch;color:var(--ink)}
+
+/* hero */
+.hero{background:var(--river);color:#f2f6f2;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--s5);align-items:center;padding-block:var(--s7)}
+.hero h1{color:#fff;margin-bottom:var(--s3)}
+.hero p.sub{font-size:var(--t3);line-height:1.38;max-width:30ch;color:#dbe7df}
+.hero .actions{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+.status{margin-top:var(--s5);border-left:6px solid var(--sun);padding:var(--s1) 0 var(--s1) var(--s2);max-width:46ch}
+.status h2{font-size:var(--t2);font-weight:700;color:#fff;margin:0 0 4px;letter-spacing:0}
+.status p{font-size:var(--t1);margin:0;color:#dbe7df}
+.map{margin:0}
+.map svg{width:100%;height:auto;display:block}
+.map figcaption{font-family:var(--display);font-size:var(--t0);color:#a9c4b6;margin-top:var(--s1)}
+.river{fill:none;stroke:#2f7a5d;stroke-width:14;stroke-linecap:round}
+.river-line{fill:none;stroke:#8fcaa9;stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s cubic-bezier(.5,0,.2,1) .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.node{fill:var(--river);stroke:#cfe6d8;stroke-width:2;opacity:0;animation:pop .5s ease forwards;animation-delay:calc(.5s + var(--i)*.2s)}
+.node.main{fill:var(--sun);stroke:#fff}
+@keyframes pop{from{opacity:0}to{opacity:1}}
+.map text{font-family:var(--display);font-size:14px;fill:#e5efe8;opacity:0;animation:pop .5s ease forwards;animation-delay:calc(.6s + var(--i)*.2s)}
+.map text.main{font-weight:800;fill:#fff;font-size:16px}
+@media (prefers-reduced-motion:reduce){.river-line{stroke-dashoffset:0}.node,.map text{opacity:1}}
+
+/* proof */
+.proof{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--river)}
+.proof>div{padding:var(--s3) var(--s3) 0 0}
+.proof>div+div{padding-left:var(--s3);border-left:1px solid var(--rule)}
+.fig{font-family:var(--display);font-weight:800;font-size:var(--t5);line-height:.95;color:var(--river);letter-spacing:-.03em}
+.proof p{margin:var(--s1) 0 var(--s1);font-size:var(--t1)}
+.src{font-family:var(--display);font-size:var(--t0);color:var(--muted)}
+
+/* split layout */
+.split{display:grid;grid-template-columns:5fr 7fr;gap:var(--s6);align-items:start}
+.split>*>h2{max-width:14ch}
+
+/* ruled lists */
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.rows>li{border-bottom:1px solid var(--rule);padding:var(--s2) 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s3)}
+.rows h3,.rows h4{margin:0}
+.rows p{margin:0;font-size:var(--t1)}
+.two{columns:2;column-gap:var(--s5);list-style:none;margin:0;padding:0}
+.two li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--rule);font-size:var(--t1)}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;border-left:2px solid var(--river)}
+.steps li{counter-increment:s;position:relative;padding:0 0 var(--s3) var(--s4)}
+.steps li::before{content:counter(s);position:absolute;left:-17px;top:0;width:32px;height:32px;border-radius:50%;background:var(--river);color:#fff;font:700 var(--t1)/32px var(--display);text-align:center}
+.steps h4{margin:0 0 4px}
+.steps p{margin:0;font-size:var(--t1)}
+
+/* programs */
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1);margin:var(--s3) 0}
+.chips button{font:600 var(--t0)/1 var(--display);padding:12px var(--s2);border:1px solid var(--river);background:transparent;color:var(--river);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--river);color:#fff}
+.prog{border-top:1px solid var(--rule)}
+.prog details{border-bottom:1px solid var(--rule)}
+.prog summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr) 24px;gap:var(--s2);padding:var(--s2) 0;align-items:baseline}
+.prog summary::-webkit-details-marker{display:none}
+.prog summary b{font-family:var(--display);font-size:var(--t3);font-weight:700;color:var(--river);letter-spacing:-.01em;line-height:1.15}
+.prog summary span{font-family:var(--display);font-size:var(--t0);color:var(--muted)}
+.prog summary::after{content:"+";font:500 var(--t3)/1 var(--display);color:var(--river);text-align:right}
+.prog details[open] summary::after{content:"\2212"}
+.prog .body{padding:0 0 var(--s3);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:var(--s2)}
+.prog .body p{font-size:var(--t1)}
+.prog .body strong{font-family:var(--display)}
+
+/* policies table */
+table{border-collapse:collapse;width:100%;font-size:var(--t1)}
+th,td{text-align:left;padding:12px var(--s2) 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-family:var(--display);font-weight:700;color:var(--river)}
+caption{text-align:left;font-family:var(--display);font-size:var(--t0);color:var(--muted);padding-bottom:var(--s1)}
+.tablewrap{overflow-x:auto}
+
+/* faq */
+.faq details{border-bottom:1px solid var(--rule);padding:var(--s2) 0}
+.faq summary{font-family:var(--display);font-weight:700;font-size:var(--t2);color:var(--river);cursor:pointer}
+.faq details p{margin:var(--s1) 0 0;font-size:var(--t1)}
+
+/* callouts */
+.placeholder{border:2px dashed var(--leaf);padding:var(--s3);font-family:var(--display);color:var(--leaf);background:rgba(31,107,79,.05);font-size:var(--t1)}
+.page-head{background:var(--river);color:#fff;padding-block:var(--s7) var(--s6)}
+.page-head h1{color:#fff;font-size:clamp(2.5rem,6vw,4.5rem);max-width:16ch}
+.page-head p{font-size:var(--t3);line-height:1.4;max-width:34ch;color:#dbe7df;margin:0}
+
+/* footer */
+footer.site{background:var(--ink);color:#d7e0d9;padding-block:var(--s6) var(--s4);font-size:var(--t1)}
+footer.site a{color:#fff}
+footer.site h2{font-size:var(--t1);color:#fff;letter-spacing:0;font-weight:700}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--s5)}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:var(--s1)}
+.fine{margin-top:var(--s5);padding-top:var(--s2);border-top:1px solid #34463e;font-size:var(--t0);font-family:var(--display);color:#a9b8ae}
+
+@media (max-width:980px){
+  nav.primary{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--rule);padding:var(--s2) var(--s3) var(--s3)}
+  nav.primary.open{display:block}
+  nav.primary ul{flex-direction:column;gap:var(--s1)}
+  nav.primary a{display:block;font-size:var(--t2);padding:12px 0}
+  .menu-btn{display:block}
+  .tools{margin-left:auto}
+  .brand span{display:none}
+  .hero .wrap{grid-template-columns:1fr;padding-block:var(--s6)}
+  .split{grid-template-columns:1fr;gap:var(--s4)}
+  .proof{grid-template-columns:1fr}
+  .proof>div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule);margin-top:var(--s3)}
+  .proof>div{padding:var(--s3) 0 0}
+  .rows>li{grid-template-columns:1fr;gap:var(--s1)}
+  .fgrid{grid-template-columns:1fr}
+  .map text{display:none}
+  section.block{padding-block:var(--s6)}
+}
+@media (max-width:640px){
+  .two{columns:1}
+  .prog summary{grid-template-columns:1fr 24px}
+  .prog summary span{grid-column:1;grid-row:2}
+  .prog summary::after{grid-column:2;grid-row:1}
+  .prog .body{grid-template-columns:1fr}
+  .lang{display:none}
+  .btn.nav-cta{padding:12px var(--s2)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="notice"><div class="wrap">Design concept for Pamantasan ng Lungsod ng Pasig. This is not the official website. The official site is <a href="https://plpasig.edu.ph/" rel="noopener">plpasig.edu.ph</a>.</div></div>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#/" aria-label="Pamantasan ng Lungsod ng Pasig, home"><b>PLP</b><span>Pamantasan ng Lungsod ng Pasig</span></a>
+    <nav class="primary" id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#/admissions" data-i18n="nav_adm">Admissions</a></li>
+        <li><a href="#/programs" data-i18n="nav_prog">Programs</a></li>
+        <li><a href="#/student-life" data-i18n="nav_life">Student life</a></li>
+        <li><a href="#/research" data-i18n="nav_res">Research and community</a></li>
+        <li><a href="#/about" data-i18n="nav_about">About</a></li>
+        <li><a href="#/transparency" data-i18n="nav_trans">Transparency</a></li>
+      </ul>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="fil" aria-pressed="false">FIL</button>
+      </div>
+      <a class="btn nav-cta" href="#/admissions" data-i18n="nav_cta">Admissions guide</a>
+      <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- ============ HOME ============ -->
+<div data-page="home" data-title="Home">
+  <section class="hero" aria-labelledby="h1home">
+    <div class="wrap">
+      <div>
+        <h1 id="h1home" data-i18n="h1">The city is the campus.</h1>
+        <p class="sub" data-i18n="sub">Pamantasan ng Lungsod ng Pasig is the Pasig City government's university. It was founded in 1999 and is based in Kapasigan, Pasig City.</p>
+        <div class="actions">
+          <a class="btn" href="#/admissions" data-i18n="btn1">Read the admissions guide</a>
+          <a class="btn quiet" href="#/programs" data-i18n="btn2">Browse programs</a>
+        </div>
+        <div class="status" role="status">
+          <h2 data-i18n="st_h">Admissions status</h2>
+          <p data-i18n="st_p">Applications for AY 2027–2028 closed on November 30, 2026. Dates for the next cycle have not been announced.</p>
+        </div>
+      </div>
+      <figure class="map" aria-label="Schematic of the river with eight Pasig facilities the university uses as its campus">
+        <svg viewBox="0 0 580 520" role="img" aria-labelledby="mapT mapD">
+          <title id="mapT">The campus is the city</title>
+          <desc id="mapD">A schematic river runs from top left to bottom right. Along it sit the Main Building and eight city facilities used by the university. Positions are illustrative.</desc>
+          <path class="river" d="M40 70 C180 20 240 170 300 230 C360 290 380 400 530 460" opacity=".55"/>
+          <path class="river-line" pathLength="1" d="M40 70 C180 20 240 170 300 230 C360 290 380 400 530 460"/>
+          <g>
+            <circle class="node" style="--i:0" cx="40" cy="70" r="7"/><text style="--i:0" x="40" y="48">Livelihood Center</text>
+            <circle class="node" style="--i:1" cx="127" cy="65" r="7"/><text style="--i:1" x="127" y="92">Youth Training Center</text>
+            <circle class="node" style="--i:2" cx="199" cy="109" r="7"/><text style="--i:2" x="214" y="128">Museum</text>
+            <circle class="node" style="--i:3" cx="254" cy="173" r="7"/><text style="--i:3" x="270" y="172">Convention Center</text>
+            <circle class="node main" style="--i:4" cx="300" cy="230" r="11"/><text class="main" style="--i:4" x="282" y="236" text-anchor="end">Main Building, Kapasigan</text>
+            <circle class="node" style="--i:5" cx="352" cy="302" r="7"/><text style="--i:5" x="368" y="306">City Library</text>
+            <circle class="node" style="--i:6" cx="415" cy="385" r="7"/><text style="--i:6" x="400" y="390" text-anchor="end">Computer Center</text>
+            <circle class="node" style="--i:7" cx="471" cy="430" r="7"/><text style="--i:7" x="456" y="436" text-anchor="end">Sports Complex</text>
+            <circle class="node" style="--i:8" cx="530" cy="460" r="7"/><text style="--i:8" x="530" y="492" text-anchor="end">Rain Forest Park</text>
+          </g>
+        </svg>
+        <figcaption>A schematic of the idea, not a map. Facility positions are illustrative.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="proofH">
+    <div class="wrap">
+      <h2 id="proofH" style="max-width:22ch">Results the university has published</h2>
+      <div class="proof">
+        <div>
+          <div class="fig">120 of 120</div>
+          <p>Nursing graduates passed the August–September 2026 Nursing Licensure Examination.</p>
+          <span class="src">Source: PLP news, 2026</span>
+        </div>
+        <div>
+          <div class="fig">94.12%</div>
+          <p>Passing rate in the September 2026 Psychometricians Licensure Examination.</p>
+          <span class="src">Source: PLP news, September 2026</span>
+        </div>
+        <div>
+          <div class="fig">1999</div>
+          <p>The year the Sangguniang Panlungsod ng Pasig established the university through Ordinance No. 11.</p>
+          <span class="src">Source: PLP About page</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block rule-top" aria-labelledby="costH">
+    <div class="wrap split">
+      <div><h2 id="costH">What it costs</h2></div>
+      <div>
+        <p class="lede">Tuition is free for qualified students.</p>
+        <p>PLP is funded by the Pasig City government. The College of Nursing page, for example, lists free tuition, laboratory and miscellaneous fees for students who are CHED UniFAST scholars, plus free annual medical examinations, uniforms and a ₱500 monthly connectivity allowance.</p>
+        <p>Benefits differ by program and by scholarship status. Confirm what applies to you with the Admissions Office before you apply.</p>
+        <a href="#/admissions">See how admission works</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block rule-top" aria-labelledby="progH">
+    <div class="wrap split">
+      <div>
+        <h2 id="progH">Seven colleges, eleven programs</h2>
+        <p>Open any program to see what it prepares you for and what it asks of you.</p>
+        <a class="btn" href="#/programs">Browse all programs</a>
+      </div>
+      <ul class="rows">
+        <li><h4>Computer Studies</h4><p>BS Computer Science, BS Information Technology</p></li>
+        <li><h4>Engineering</h4><p>BS Electronics Engineering</p></li>
+        <li><h4>Nursing</h4><p>BS Nursing</p></li>
+        <li><h4>Business and Accountancy</h4><p>BS Business Administration (Marketing Management), BS Entrepreneurship, BS Accountancy</p></li>
+        <li><h4>Hospitality Management</h4><p>BS Hospitality Management</p></li>
+        <li><h4>Arts and Sciences</h4><p>AB Psychology, plus general education for every college</p></li>
+        <li><h4>Education</h4><p>Elementary Education, Secondary Education (English, Filipino, Mathematics)</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block rule-top" aria-labelledby="cityH">
+    <div class="wrap split">
+      <div>
+        <h2 id="cityH">Where the city is the campus</h2>
+        <p>The founding idea was that students would use what the city already built. The university's own history page names these facilities, along with Pasig's day care centers and basic education schools.</p>
+      </div>
+      <ul class="two">
+        <li>City Library</li><li>Computer Center</li><li>Sports Complex</li><li>Convention Center</li>
+        <li>Museum</li><li>Livelihood Center</li><li>Youth Training Center</li><li>Rain Forest Park and recreational facilities</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block rule-top" aria-labelledby="pathH">
+    <div class="wrap split">
+      <div>
+        <h2 id="pathH">The path after you're admitted</h2>
+        <p>Based on the AY 2026–2027 process. The full checklist is on the admissions page.</p>
+      </div>
+      <ol class="steps">
+        <li><h4>Reserve your slot</h4><p>Use the enrollment link that Admissions sent you.</p></li>
+        <li><h4>Get your endorsement slip</h4><p>The Admissions Officer signs it before you go to the Registrar.</p></li>
+        <li><h4>Submit your requirements</h4><p>Go to the Office of the University Registrar on your program's day, with complete documents.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block rule-top" aria-labelledby="newsH">
+    <div class="wrap">
+      <h2 id="newsH">Recent news</h2>
+      <ul class="rows">
+        <li><h4>PLP achieves 94.12% passing in the 2026 Psychometricians Licensure Examination</h4><p>Exam held September 1 and 2, 2026. Results were released in September.</p></li>
+        <li><h4>College of Nursing posts a perfect passing rate in the August–September 2026 licensure exam</h4><p>All 120 graduates who took the exam passed.</p></li>
+        <li><h4>Abuyog Community College visits PLP for a benchmarking visit</h4><p>The delegation from the Municipality of Abuyog visited on July 28, 2026.</p></li>
+      </ul>
+      <p style="margin-top:var(--s3)"><a href="https://plpasig.edu.ph/news/" rel="noopener">All news on the official site</a></p>
+    </div>
+  </section>
+</div>
+
+<!-- ============ ADMISSIONS ============ -->
+<div data-page="admissions" data-title="Admissions">
+  <div class="page-head"><div class="wrap">
+    <h1>Admissions</h1>
+    <p>What to prepare, where to go, and what comes next.</p>
+  </div></div>
+
+  <section class="block tight">
+    <div class="wrap split">
+      <div>
+        <h2>Where things stand</h2>
+        <p class="stamp">Content checked against plpasig.edu.ph on December 13, 2026.</p>
+      </div>
+      <div>
+        <p class="lede">Applications for AY 2027–2028 are closed.</p>
+        <p>The application window for incoming freshmen and transferees ran from September 21 to November 30, 2026. The university has not yet announced dates for the next cycle. Check the <a href="https://plpasig.edu.ph/news/" rel="noopener">official news page</a> for the announcement.</p>
+        <p>The steps and documents below come from the most recent enrollment notice for admitted students (AY 2026–2027). Expect them to be similar next time, but confirm before you go.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block rule-top" aria-labelledby="stepsH">
+    <div class="wrap split">
+      <div><h2 id="stepsH">From admitted to enrolled</h2></div>
+      <ol class="steps">
+        <li><h4>Reserve a slot</h4><p>Only applicants who reserved a slot through the enrollment link sent by Admissions are accommodated.</p></li>
+        <li><h4>Fill out the student information form</h4><p>Complete it online through the link or QR code in the notice, print it, and bring it with your other documents.</p></li>
+        <li><h4>Get an endorsement slip</h4><p>The Admissions Officer must sign it before you submit anything to the Registrar.</p></li>
+        <li><h4>Submit your documents on your program's day</h4><p>Go to the Office of the University Registrar with complete requirements. Only complete submissions are accommodated, in order of arrival.</p></li>
+        <li><h4>Request the release of your Form 137</h4><p>Ask the Registrar for a letter of request to your previous school. The original Form 137, marked "Copy for Pamantasan ng Lungsod ng Pasig," must be submitted within the academic year stated in the notice.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block rule-top" aria-labelledby="reqH">
+    <div class="wrap split">
+      <div>
+        <h2 id="reqH">Requirements checklist</h2>
+        <p>Bring originals and photocopies of everything.</p>
+      </div>
+      <ul class="rows">
+        <li><h4>Report card</h4><p>Form 138 for new students. Transferees and Balik Aral students bring a transcript of records marked "Copy for PLP."</p></li>
+        <li><h4>Birth certificate</h4><p>Printed on PSA paper.</p></li>
+        <li><h4>ID photo</h4><p>One recent 2×2 photograph with a white background.</p></li>
+        <li><h4>Valid IDs</h4><p>Two IDs, original and photocopy. At least one must show your current address.</p></li>
+        <li><h4>Student information form</h4><p>Filled out online, printed, and submitted with the rest.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block rule-top" aria-labelledby="pathsH">
+    <div class="wrap split">
+      <div><h2 id="pathsH">Choose your path</h2></div>
+      <ul class="rows">
+        <li><h4>Incoming first-year students</h4><p>Graduates of senior high school. Each program had its own submission day in the 2026 schedule below.</p></li>
+        <li><h4>Transferees</h4><p>Applications run in the same window as freshmen. Submit a transcript of records marked "Copy for PLP."</p></li>
+        <li><h4>Balik Aral</h4><p>For returning students. The 2026 notice listed this path for BS Business Administration (Marketing Management) and BS Information Technology only.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block rule-top" aria-labelledby="schedH">
+    <div class="wrap">
+      <h2 id="schedH">Document submission schedule, AY 2026–2027</h2>
+      <p>Last year's days, shown as a reference for how submission is organized. The next schedule will be announced.</p>
+      <div class="tablewrap">
+        <table>
+          <caption>Submission to the Office of the University Registrar, 2026</caption>
+          <thead><tr><th scope="col">Date</th><th scope="col">Programs</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">May 25</th><td>Secondary Education (English, Filipino, Mathematics) and Elementary Education</td></tr>
+            <tr><th scope="row">May 26</th><td>BS Business Administration, Marketing Management</td></tr>
+            <tr><th scope="row">May 28</th><td>BS Nursing</td></tr>
+            <tr><th scope="row">June 1</th><td>BS Hospitality Management</td></tr>
+            <tr><th scope="row">June 2</th><td>BS Information Technology</td></tr>
+            <tr><th scope="row">June 3</th><td>BS Computer Science and AB Psychology</td></tr>
+            <tr><th scope="row">June 4</th><td>BS Electronics Engineering, BS Entrepreneurship, BS Accountancy. Balik Aral for BS Business Administration (Marketing Management) and BS Information Technology.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="block rule-top faq" aria-labelledby="faqH">
+    <div class="wrap split">
+      <div><h2 id="faqH">Common questions</h2></div>
+      <div>
+        <details><summary>Is tuition free?</summary><p>Tuition is free for qualified students. For example, the Nursing page lists free tuition, laboratory and miscellaneous fees for CHED UniFAST scholars. Ask Admissions what applies to your program.</p></details>
+        <details><summary>What happens if I fail subjects?</summary><p>University policy separates a student who receives three failing grades in a semester. Some colleges add stricter rules. See the academic rules on the Student life page.</p></details>
+        <details><summary>Can I shift programs later?</summary><p>Not from Education. The College of Education page says shifting from an Education course to another course in PLP is not allowed. Other colleges' shifting rules are not published on the pages reviewed, so ask the Registrar.</p></details>
+        <details><summary>Where do I ask a question?</summary><p>The admissions and Registrar contact details were not on the pages reviewed. The university library lists library@plpasig.edu.ph and (02) 8641-1615, and the official site has a contact page.</p></details>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PROGRAMS ============ -->
+<div data-page="programs" data-title="Programs">
+  <div class="page-head"><div class="wrap">
+    <h1>Programs</h1>
+    <p>Eleven programs across seven colleges.</p>
+  </div></div>
+  <section class="block tight">
+    <div class="wrap">
+      <div class="chips" id="chips" role="group" aria-label="Filter by college"></div>
+      <p class="stamp" id="count" aria-live="polite"></p>
+      <div class="prog" id="proglist"></div>
+      <p class="stamp" style="margin-top:var(--s3)">Program descriptions and rules come from each college's page on plpasig.edu.ph, checked December 13, 2026. Where a college page does not state entry requirements, this page says so.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ============ STUDENT LIFE ============ -->
+<div data-page="student-life" data-title="Student life">
+  <div class="page-head"><div class="wrap">
+    <h1>Student life</h1>
+    <p>Where to study, find work, compete, and read the rules.</p>
+  </div></div>
+
+  <section class="block tight" aria-labelledby="libH">
+    <div class="wrap split">
+      <div><h2 id="libH">University library</h2></div>
+      <div>
+        <p class="lede">Second floor of the Main Building.</p>
+        <p>The library lends and serves print and online resources, and answers questions by email and Facebook chat. Reference and circulation, document delivery (scans sent to your PLP email), periodicals, a thesis section, a reading area and new-acquisitions lists are all listed on its page.</p>
+        <p>Free online resources include PHL CHED Connect and STARBOOKS, plus e-book and database access through Gale and EBSCOhost. Ask the library for current login details.</p>
+        <p>Alkalde Jose St., Kapasigan, Pasig City 1600<br>library@plpasig.edu.ph<br>(02) 8641-1615</p>
+        <a href="https://plpasig.edu.ph/campus-life/library-services/" rel="noopener">Library page on the official site</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block rule-top" aria-labelledby="carH">
+    <div class="wrap split">
+      <div><h2 id="carH">Career and job placement</h2></div>
+      <div>
+        <p>The Job Placement Office and Career Development Center works with the Pasig City Public Employment Service Office (PESO). It offers career counseling and placement help, and runs pre-employment training such as resume writing, mock interviews and work ethics.</p>
+        <p>Employers can post jobs exclusively to PLP students, give company presentations and career talks, and set up internship agreements.</p>
+        <a href="https://sites.google.com/plpasig.edu.ph/jpo" rel="noopener">Job Placement Office site</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block rule-top" aria-labelledby="sportH">
+    <div class="wrap split">
+      <div><h2 id="sportH">Sports</h2></div>
+      <ul class="rows">
+        <li><h4>Taekwondo</h4><p>Medals at the 2026 SMART/MVPSF National Taekwondo Poomsae Championships (July 5, 2026), and a recognized showing at the 2026 SMART/MVP Sports Foundation National Interschool Taekwondo Championships in kyorugi.</p></li>
+        <li><h4>Men's basketball</h4><p>Second runner-up in Collegiate United League Season 2.</p></li>
+        <li><h4>PLP Warriors</h4><p>Top three overall at the 14th Local Colleges and Universities Athletic Association meet.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block rule-top" aria-labelledby="ruleH">
+    <div class="wrap">
+      <h2 id="ruleH">Academic rules that affect you</h2>
+      <p>Most students only find these out after a bad semester. They're collected here from the university and college pages.</p>
+      <div class="tablewrap">
+        <table>
+          <caption>Retention and progression, by level</caption>
+          <thead><tr><th scope="col">Applies to</th><th scope="col">Rule</th><th scope="col">Where it comes from</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">All colleges</th><td>Three failing grades in one semester means separation from the university. After a failure, you follow pre-requisite order when re-enrolling.</td><td>University policy, as stated on the Engineering and Education pages</td></tr>
+            <tr><th scope="row">Engineering</th><td>Four cumulative failures in subjects and qualifying exams mean separation from the college. Qualifying exams are held two weeks after the second semester's final exams, with a 70% pass mark. Maximum residency is six years.</td><td>College of Engineering page, effective AY 2022–2023</td></tr>
+            <tr><th scope="row">Education</th><td>Minimum of 83% in all courses and an 85% general weighted average. One probation semester is allowed, once. Shifting out of Education is not allowed.</td><td>College of Education page</td></tr>
+            <tr><th scope="row">Nursing</th><td>Average of 2.25 per course, with a Knowledge, Skills and Attitude evaluation each semester and mentoring support.</td><td>College of Nursing page</td></tr>
+            <tr><th scope="row">Computer Studies</th><td>Entry needs an 85.0 weighted average. Retention and migration follow the university code. Computer lab rules cover shoe covers, no external drives, and listed minor and major offenses.</td><td>College of Computer Studies page</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="stamp" style="margin-top:var(--s2)">The full student handbook is published as a flipbook. A proper version would put each section on its own page with a last-reviewed date.</p>
+    </div>
+  </section>
+
+  <section class="block rule-top" aria-labelledby="wellH">
+    <div class="wrap split">
+      <div><h2 id="wellH">Guidance and wellness</h2></div>
+      <div class="placeholder">Content needed from the Guidance Office: services, hours, how to book a session, and who to contact in an emergency. The pages reviewed did not describe a university-wide guidance service.</div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ RESEARCH ============ -->
+<div data-page="research" data-title="Research and community">
+  <div class="page-head"><div class="wrap">
+    <h1>Research and community</h1>
+    <p>Work done for the city, with the city.</p>
+  </div></div>
+
+  <section class="block tight" aria-labelledby="resH">
+    <div class="wrap split">
+      <div><h2 id="resH">Research Office</h2></div>
+      <div>
+        <p class="lede">Research aimed at the needs of the university and the city.</p>
+        <ul class="rows">
+          <li><h4>What it supports</h4><p>Action research and other research by faculty and staff each academic year, trainings, incentives for strong outputs, and sponsorship for faculty and student researchers.</p></li>
+          <li><h4>Publication</h4><p>The office aims to publish research at least once a year in the Pamantasan Research Journal.</p></li>
+          <li><h4>How a proposal moves</h4><p>The Research Director endorses faculty, student and outside proposals to the President within one day of receiving them. University-based work then needs approval from the President and the Mayor, followed by budget, accounting and human resources.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block rule-top" aria-labelledby="cesH">
+    <div class="wrap split">
+      <div><h2 id="cesH">Community Extension Service</h2></div>
+      <div>
+        <p>The office partners with marginalized communities in the city and beyond. It shares university expertise and resources, organizes the PLP community for service, and helps residents find ways to become productive citizens.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block rule-top" aria-labelledby="partH">
+    <div class="wrap split">
+      <div><h2 id="partH">Partners</h2></div>
+      <ul class="rows">
+        <li><h4>University of British Columbia</h4><p>Exploratory talks on a future partnership for education, innovation and public value, held with the Pasig City mayor.</p></li>
+        <li><h4>Institut Kesehatan Rajawali, Indonesia</h4><p>A formal partnership ceremony on the PLP campus. The College of Nursing also earned awards at the institute's international nursing conference.</p></li>
+        <li><h4>MMIEERDC</h4><p>PLP joined the Metropolitan Manila Industry, Energy, and Emerging Technology Research and Development Consortium.</p></li>
+        <li><h4>Real LIFE Foundation, Inc.</h4><p>A memorandum of agreement that opens new scholarship opportunities for PLP students.</p></li>
+        <li><h4>Abuyog Community College</h4><p>A benchmarking visit on July 28, 2026.</p></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<div data-page="about" data-title="About">
+  <div class="page-head"><div class="wrap">
+    <h1>About PLP</h1>
+    <p>A university built by a city, for its people.</p>
+  </div></div>
+
+  <section class="block tight" aria-labelledby="mvH">
+    <div class="wrap split">
+      <div><h2 id="mvH">Mission and vision</h2></div>
+      <div>
+        <h3>Mission</h3>
+        <p>A community of service-oriented individuals, supported by the City Government of Pasig, committed to lifelong learning and to producing graduates strong in their global outlook, cultural identity and social responsibility through teaching, relevant research and dedicated public service.</p>
+        <h3>Vision</h3>
+        <p>A leading center for academic excellence among locally funded colleges and universities, producing responsible and productive individuals who respond to the changing demands of development, locally and globally.</p>
+        <h3>Core values</h3>
+        <p>Academic excellence, cultural identity, peace education, sustainable development, social equity and responsibility, and global competitiveness.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block rule-top" aria-labelledby="histH">
+    <div class="wrap split">
+      <div><h2 id="histH">A short history</h2></div>
+      <ol class="steps">
+        <li><h4>March 15, 1999</h4><p>The Sangguniang Panlungsod ng Pasig passes Ordinance No. 11, series of 1999, establishing the university and funding its operations under the Local Government Code of 1991. Mayor Vicente Eusebio is named as founder.</p></li>
+        <li><h4>2000</h4><p>Dr. Carolina Danao becomes founding president. The university is part of the Pasig City Development Plan of 2000.</p></li>
+        <li><h4>School year 2000–2001</h4><p>The first year of operation. Hotel and Restaurant Management, now Hospitality Management, is offered from the start.</p></li>
+        <li><h4>2013</h4><p>Dr. Amihan Alcazar is sworn in as university president, the most recent leadership change recorded on the About page.</p></li>
+        <li><h4>April 24, 2024</h4><p>The university and the city government inaugurate a renovation project that modernized its facilities.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block rule-top" aria-labelledby="accH">
+    <div class="wrap split">
+      <div><h2 id="accH">Recognition and compliance</h2></div>
+      <ul class="rows">
+        <li><h4>CHED program compliance</h4><p>The Commission on Higher Education–NCR awarded a Certificate of Program Compliance after evaluation by the Regional Quality Assessment Team.</p></li>
+        <li><h4>City recognition</h4><p>Named one of the Pasig City government's top performing offices, and second runner-up in the 2025 search for the most gender-responsive local department.</p></li>
+        <li><h4>Governance</h4><p>The Board of Regents holds regular meetings. Its fifth regular meeting for calendar year 2025 was reported on the official site.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block rule-top" aria-labelledby="leadH">
+    <div class="wrap split">
+      <div><h2 id="leadH">Leadership and photography</h2></div>
+      <div>
+        <div class="placeholder" style="margin-bottom:var(--s3)">Content needed: current president, vice presidents, deans, registrar and admissions officer, each with a role and a working contact. The About page's leadership history stops at 2013.</div>
+        <div class="placeholder">Photography needed: students and staff on the real campus in natural light, cropped consistently. Place one in the home hero and one on each program page.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ TRANSPARENCY ============ -->
+<div data-page="transparency" data-title="Transparency">
+  <div class="page-head"><div class="wrap">
+    <h1>Transparency</h1>
+    <p>Public documents, in one place.</p>
+  </div></div>
+  <section class="block tight">
+    <div class="wrap split">
+      <div><h2>What belongs here</h2></div>
+      <div>
+        <p class="lede">A single page that links every public-disclosure document, each with a date.</p>
+        <p>A Citizen's Charter, Transparency Seal, Freedom of Information page and downloads section were not found on the pages reviewed. If they exist elsewhere on the official site, this page should link to them. If they don't, they should be added.</p>
+        <ul class="rows">
+          <li><h4>Citizen's Charter</h4><p>Each service, its requirements, fees, steps and processing time.</p></li>
+          <li><h4>Transparency Seal</h4><p>Mandates, officials and contacts, annual reports, budgets and procurement.</p></li>
+          <li><h4>Freedom of Information</h4><p>How to file a request and who handles it.</p></li>
+          <li><h4>Board of Regents</h4><p>Meeting dates and resolutions.</p></li>
+          <li><h4>Student handbook and forms</h4><p>Readable pages and downloadable forms, each with a last-reviewed date.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h2>Pamantasan ng Lungsod ng Pasig</h2>
+        <p>Alkalde Jose St., Kapasigan<br>Pasig City 1600<br>library@plpasig.edu.ph (university library)<br>(02) 8641-1615 (university library)</p>
+        <p>Admissions and Registrar contacts: to be supplied by the university.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="#/admissions">Admissions</a></li>
+          <li><a href="#/programs">Programs</a></li>
+          <li><a href="#/student-life">Student life</a></li>
+          <li><a href="#/research">Research and community</a></li>
+          <li><a href="#/about">About</a></li>
+          <li><a href="#/transparency">Transparency</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Official site</h2>
+        <ul>
+          <li><a href="https://plpasig.edu.ph/" rel="noopener">plpasig.edu.ph</a></li>
+          <li><a href="https://plpasig.edu.ph/news/" rel="noopener">News</a></li>
+          <li><a href="https://plpasig.edu.ph/about/" rel="noopener">About PLP</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Design concept. All facts were taken from plpasig.edu.ph and related public pages and checked on December 13, 2026. The logo, seal and photography of the university are not used here.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ---------- programs data ---------- */
+  var colleges = ["Computer Studies","Engineering","Nursing","Business and Accountancy","Hospitality Management","Arts and Sciences","Education"];
+  var programs = [
+    {n:"BS Computer Science", c:"Computer Studies", d:"Software Technology specialization. You learn to build and manage complex, reliable software systems and to do research in computing.", k:"Entry requirements", v:"STEM strand graduate with an 85.0 general weighted average."},
+    {n:"BS Information Technology (Technopreneurship)", c:"Computer Studies", d:"You learn to analyze business and organizational problems and design IT solutions. The program includes 500 hours of on-the-job training with industry partners.", k:"Entry requirements", v:"STEM or ICT strand graduate with an 85.0 general weighted average."},
+    {n:"BS Electronics Engineering", c:"Engineering", d:"Eight specialization options, including Microelectronics, Computer, Telecommunications, Broadcasting, and Instrumentation and Control.", k:"What to know", v:"Senior high school graduates who pass the university's admission requirements. Qualifying exams follow the first and second years, with a 70% pass mark."},
+    {n:"BS Nursing", c:"Nursing", d:"A nursing program with mentoring, a yearly battery examination and a revalida program. The college reports a 100% result in the nursing board exam from 2016 to 2022.", k:"What to know", v:"Students keep an average of 2.25 per course. Benefits include free tuition for UniFAST scholars, uniforms and a monthly connectivity allowance."},
+    {n:"BS Business Administration, Marketing Management", c:"Business and Accountancy", d:"Interdisciplinary business training with an industry-based, experiential learning approach.", k:"What to know", v:"Open to first-year students and to the Balik Aral program. Entry requirements are not stated on the college page, so confirm with Admissions."},
+    {n:"BS Entrepreneurship", c:"Business and Accountancy", d:"Built on the same experiential approach as the college's other programs, with training in real business settings.", k:"What to know", v:"Entry requirements are not stated on the college page, so confirm with Admissions."},
+    {n:"BS Accountancy", c:"Business and Accountancy", d:"Accountancy education within the college's industry-based approach. The college says its graduates are usually hired by their training companies.", k:"What to know", v:"Entry requirements are not stated on the college page, so confirm with Admissions."},
+    {n:"BS Hospitality Management", c:"Hospitality Management", d:"Offered since the university's first year as Hotel and Restaurant Management. Competency-based learning with industry training.", k:"What to know", v:"Entry requirements are not stated on the college page, so confirm with Admissions."},
+    {n:"AB Psychology", c:"Arts and Sciences", d:"A program grounded in research and practice that prepares professionals to serve diverse communities.", k:"What to know", v:"Entry requirements are not stated on the college page, so confirm with Admissions."},
+    {n:"Bachelor of Elementary Education", c:"Education", d:"Prepares future teachers through pedagogy, practice teaching and community exposure.", k:"What to know", v:"Minimum grade of 83% in every course and an 85% general weighted average. One probation semester is allowed. Shifting to another course at PLP is not allowed."},
+    {n:"Bachelor of Secondary Education (English, Filipino, Mathematics)", c:"Education", d:"Prepares future high school teachers in English, Filipino or Mathematics through pedagogy, practice teaching and community exposure.", k:"What to know", v:"Minimum grade of 83% in every course and an 85% general weighted average. One probation semester is allowed. Shifting to another course at PLP is not allowed."}
+  ];
+  var current = "All";
+  var chips = document.getElementById("chips"), list = document.getElementById("proglist"), count = document.getElementById("count");
+  function renderChips(){
+    chips.innerHTML = "";
+    ["All"].concat(colleges).forEach(function(c){
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = c; b.setAttribute("aria-pressed", String(c===current));
+      b.addEventListener("click", function(){ current = c; renderChips(); renderList(); });
+      chips.appendChild(b);
+    });
+  }
+  function esc(s){ return s.replace(/[&<>]/g, function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[m];}); }
+  function renderList(){
+    var shown = programs.filter(function(p){ return current==="All" || p.c===current; });
+    list.innerHTML = shown.map(function(p){
+      return '<details><summary><b>'+esc(p.n)+'</b><span>'+esc(p.c)+'</span></summary><div class="body"><p>'+esc(p.d)+'</p><p><strong>'+esc(p.k)+'</strong><br>'+esc(p.v)+'</p></div></details>';
+    }).join("");
+    count.textContent = "Showing " + shown.length + " of " + programs.length + " programs" + (current==="All" ? "" : " in " + current);
+  }
+  renderChips(); renderList();
+
+  /* ---------- language ---------- */
+  var dict = {
+    en:{nav_adm:"Admissions",nav_prog:"Programs",nav_life:"Student life",nav_res:"Research and community",nav_about:"About",nav_trans:"Transparency",nav_cta:"Admissions guide",
+        h1:"The city is the campus.",sub:"Pamantasan ng Lungsod ng Pasig is the Pasig City government's university. It was founded in 1999 and is based in Kapasigan, Pasig City.",
+        btn1:"Read the admissions guide",btn2:"Browse programs",st_h:"Admissions status",st_p:"Applications for AY 2027–2028 closed on November 30, 2026. Dates for the next cycle have not been announced."},
+    fil:{nav_adm:"Admisyon",nav_prog:"Mga programa",nav_life:"Buhay estudyante",nav_res:"Pananaliksik at komunidad",nav_about:"Tungkol sa amin",nav_trans:"Transparency",nav_cta:"Gabay sa admisyon",
+        h1:"Ang lungsod ang kampus.",sub:"Ang Pamantasan ng Lungsod ng Pasig ay pamantasan ng pamahalaang lungsod. Itinatag ito noong 1999 at matatagpuan sa Kapasigan, Lungsod ng Pasig.",
+        btn1:"Basahin ang gabay sa admisyon",btn2:"Tingnan ang mga programa",st_h:"Kalagayan ng admisyon",st_p:"Sarado na ang aplikasyon para sa AY 2027–2028 noong Nobyembre 30, 2026. Hindi pa inaanunsyo ang petsa ng susunod na aplikasyon."}
+  };
+  function setLang(l){
+    document.documentElement.lang = l==="fil" ? "fil" : "en";
+    document.querySelectorAll("[data-i18n]").forEach(function(el){ var t = dict[l][el.getAttribute("data-i18n")]; if(t) el.textContent = t; });
+    document.querySelectorAll("[data-lang]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-lang")===l)); });
+    try{ localStorage.setItem("plp-lang", l); }catch(e){}
+  }
+  document.querySelectorAll("[data-lang]").forEach(function(b){ b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); }); });
+  var saved = "en"; try{ saved = localStorage.getItem("plp-lang") || "en"; }catch(e){}
+  if(saved==="fil") setLang("fil");
+
+  /* ---------- router ---------- */
+  var routes = {"":"home","/":"home","/admissions":"admissions","/programs":"programs","/student-life":"student-life","/research":"research","/about":"about","/transparency":"transparency"};
+  var nav = document.getElementById("nav"), menuBtn = document.getElementById("menuBtn"), main = document.getElementById("main");
+  var first = true;
+  function route(){
+    var h = location.hash.replace(/^#/, "");
+    var id = routes[h] || "home";
+    document.querySelectorAll("[data-page]").forEach(function(p){
+      var on = p.getAttribute("data-page")===id;
+      p.classList.toggle("active", on);
+      if(on){ var t = p.getAttribute("data-title"); document.title = (id==="home" ? "" : t+" | ") + "Pamantasan ng Lungsod ng Pasig, concept redesign"; }
+    });
+    document.querySelectorAll("nav.primary a").forEach(function(a){
+      var on = a.getAttribute("href")==="#"+h || (id==="home" && false);
+      if(on) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+    });
+    nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false");
+    window.scrollTo(0,0);
+    if(!first){ main.focus({preventScroll:true}); }
+    first = false;
+  }
+  window.addEventListener("hashchange", route);
+  route();
+
+  menuBtn.addEventListener("click", function(){
+    var open = nav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape" && nav.classList.contains("open")){ nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false"); menuBtn.focus(); } });
+})();
+</script>
+</body>
+</html>
